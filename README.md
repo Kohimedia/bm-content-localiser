@@ -27,14 +27,39 @@ meaning, claims, and intent while changing the register.
 Trigger phrases: "translate this to BM", "buat versi BM", "make this sound Malaysian", "localise
 this copy", "this translation sounds stiff".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/bm-content-localiser` | `.claude/skills/bm-content-localiser` |
+| OpenAI Codex | `~/.agents/skills/bm-content-localiser` | `.agents/skills/bm-content-localiser` |
+| OpenCode | `~/.config/opencode/skills/bm-content-localiser` | `.opencode/skills/bm-content-localiser` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/bm-content-localiser.git ~/.claude/skills/bm-content-localiser
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/bm-content-localiser.git ~/.agents/skills/bm-content-localiser
+```
+
+Older Codex builds read `~/.codex/skills/bm-content-localiser` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -76,7 +101,7 @@ promise with no number. This is illustrative copy for a fictional business, not 
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 7/10 cases, mean score 76.2.
+Status: passed 9/10 cases (mean score 89.3) on 2026-12-06.
 
 ## Regional notes
 
